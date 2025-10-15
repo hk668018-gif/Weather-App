@@ -1,0 +1,63 @@
+temp.innerHTML=response.temp
+feels_like=response.feels_like
+temp_min=response.temp_min
+temp_max=response.temp_max
+pressure=response.pressure
+sea_level=response.sea_level
+grnd_level=response.grnd_level
+humidity=response.humidity
+
+
+
+try {
+	const response = await fetch(url, options);
+	
+	console.log(result);
+	
+	
+} catch (error) {
+	temp.innerHTML = response.temp
+	feels_like.innerHTML = response.feels_like
+	temp_min.innerHTML = response.temp_min
+	temp_max.innerHTML = response.temp_max
+	pressure.innerHTML = response.pressure
+	sea_level.innerHTML = response.sea_level
+	grnd_level.innerHTML = response.grnd_level
+	humidity.innerHTML = response.humidity
+}
+console.error(error);
+
+
+const options = {
+	method: 'GET',
+	headers: {
+		'x-rapidapi-key': '29bf335f3cmshe2d914c77f68985p168ccajsnc3c161dde997',
+		'x-rapidapi-host': 'weather-api138.p.rapidapi.com'
+	}
+};
+const getWeather = (city) =>{
+	cityName.innerHTML=city
+
+
+
+fetch('https://weather-api138.p.rapidapi.com/weather?city=' +city, options)
+	.then(response => response.json())
+	.then(response => {
+		console.log(response);
+		temperature.innerHTML = response.temp;
+		feels_like.innerHTML = response.feels_like;
+		temp_min.innerHTML = response.temp_min;
+		temp_max.innerHTML = response.temp_max;
+		pressure.innerHTML = response.pressure;
+		sea_level.innerHTML = response.sea_level;
+		grnd_level.innerHTML = response.grnd_level;
+		humidity.innerHTML = response.humidity;
+	})
+	.catch(err => console.error(err));
+}
+submit.addEventListener("click",(e)=>{
+	e.preventDefault()
+	getWeather(city.value)
+})
+
+getWeather("Delhi")
